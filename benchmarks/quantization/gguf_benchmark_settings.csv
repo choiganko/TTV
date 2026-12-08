@@ -1,0 +1,9 @@
+﻿항목,값
+llama.cpp commit,dd099a6
+transformers,5.23.0
+peft,0.21.3
+실행 환경,Colab CPU 2 threads
+디코딩,"greedy (temperature 0, top_k 1)"
+최대 생성 토큰,160
+평가 건수,120
+주의,Colab CPU 속도 — Orange Pi 속도로 인용 금지

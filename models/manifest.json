@@ -1,0 +1,104 @@
+{
+  "release": "ttv-complete-20261208",
+  "model_display_name": "Llama-TTV-Hospital-Sonnet-1B",
+  "built_with": "Llama",
+  "models": [
+    {
+      "id": "Q8_0",
+      "filename": "ttv-hospital-sonnet-1b-Q8_0.gguf",
+      "size": 1321082688,
+      "sha256": "a4babbfaea6f3ae6225be1b8a97e86db85849f36ccdb3b665ac720a94bc6179a"
+    },
+    {
+      "id": "Q4_K_M",
+      "filename": "ttv-hospital-sonnet-1b-Q4_K_M.gguf",
+      "size": 807694144,
+      "sha256": "bb3b7ebafb543cb6f0e12cba38a73b885dec0d9370663505e9c0b2a3d0032c21"
+    },
+    {
+      "id": "Q5_K_M",
+      "filename": "ttv-hospital-sonnet-1b-Q5_K_M.gguf",
+      "size": 911503168,
+      "sha256": "109fda1e2567da917f337a3401f65af5e3ad5264a285bbc53ac0caefd2504ba3"
+    },
+    {
+      "id": "F16",
+      "filename": "ttv-hospital-sonnet-1b-F16-002.gguf",
+      "size": 2479595328,
+      "sha256": "96d7bb8e655904559e9cbac26a1593247785cf850ab70a0af95d2da9fe2cab74",
+      "parts": [
+        {
+          "filename": "ttv-hospital-sonnet-1b-F16-002.gguf.part01",
+          "size": 1992294400,
+          "sha256": "4ee70e90ece103bb8a5e1ada96f72046b07d7343e6170c3b8639b7c3291122d6"
+        },
+        {
+          "filename": "ttv-hospital-sonnet-1b-F16-002.gguf.part02",
+          "size": 487300928,
+          "sha256": "ce3bfe621879d05e26e9502d752f3051491832d370afe9466a1ec17ddb55d9b5"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "name": "Llama-TTV-Hospital-Sonnet-1B-Q8_0.zip",
+      "model": "Q8_0",
+      "size": 1321096984,
+      "sha256": "63d55e63f3f5ab6bbb756959919cccc124937ce8256eaee2cc4e403b6d501c02",
+      "url": "https://github.com/choiganko/TTV/releases/download/ttv-complete-20261208/Llama-TTV-Hospital-Sonnet-1B-Q8_0.zip",
+      "entries": [
+        "ttv-hospital-sonnet-1b-Q8_0.gguf"
+      ]
+    },
+    {
+      "name": "Llama-TTV-Hospital-Sonnet-1B-Q4_K_M.zip",
+      "model": "Q4_K_M",
+      "size": 807708444,
+      "sha256": "29af830d12b0c70cacade47b9cc2effb69c8bd3cb780fc545ec1c7698bb1f008",
+      "url": "https://github.com/choiganko/TTV/releases/download/ttv-complete-20261208/Llama-TTV-Hospital-Sonnet-1B-Q4_K_M.zip",
+      "entries": [
+        "ttv-hospital-sonnet-1b-Q4_K_M.gguf"
+      ]
+    },
+    {
+      "name": "Llama-TTV-Hospital-Sonnet-1B-Q5_K_M.zip",
+      "model": "Q5_K_M",
+      "size": 911517468,
+      "sha256": "1c59f46edbfb4ab179ed595cac84ce08d89c6f9723ccfa5e6525a1883a6b1f5d",
+      "url": "https://github.com/choiganko/TTV/releases/download/ttv-complete-20261208/Llama-TTV-Hospital-Sonnet-1B-Q5_K_M.zip",
+      "entries": [
+        "ttv-hospital-sonnet-1b-Q5_K_M.gguf"
+      ]
+    },
+    {
+      "name": "Llama-TTV-Hospital-Sonnet-1B-F16-part01.zip",
+      "model": "F16",
+      "size": 1992308736,
+      "sha256": "4876aa22f7bfe8c0503912d4c5d3e5001b145dff959079dccaf104e1cd108196",
+      "url": "https://github.com/choiganko/TTV/releases/download/ttv-complete-20261208/Llama-TTV-Hospital-Sonnet-1B-F16-part01.zip",
+      "entries": [
+        "ttv-hospital-sonnet-1b-F16-002.gguf.part01"
+      ]
+    },
+    {
+      "name": "Llama-TTV-Hospital-Sonnet-1B-F16-part02.zip",
+      "model": "F16",
+      "size": 487315264,
+      "sha256": "137a06f5c43a031c55e58d8a60ac39e63f9e7dab8bb2f64c854a3b47440648e9",
+      "url": "https://github.com/choiganko/TTV/releases/download/ttv-complete-20261208/Llama-TTV-Hospital-Sonnet-1B-F16-part02.zip",
+      "entries": [
+        "ttv-hospital-sonnet-1b-F16-002.gguf.part02"
+      ]
+    },
+    {
+      "name": "Llama-TTV-Legacy-LoRA-20261011.zip",
+      "model": "legacy-lora",
+      "size": 8913879,
+      "sha256": "cfa536ffacc30361d85224f6a48c02791868e0454e20bb4862da7e6fe41d07e4",
+      "url": "https://github.com/choiganko/TTV/releases/download/ttv-complete-20261208/Llama-TTV-Legacy-LoRA-20261011.zip",
+      "entries": []
+    }
+  ],
+  "legacy_adapter_provenance": "2026-10-11 제공 자료. 11월 Sonnet GGUF와 동일 학습 산출물인지는 확인되지 않음."
+}

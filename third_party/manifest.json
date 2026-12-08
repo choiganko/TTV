@@ -1,0 +1,16 @@
+[
+  {
+    "role": "server",
+    "commit": "0fc7e1716f12c0fcaafd621d3413655da54667ee",
+    "url": "https://github.com/ggml-org/llama.cpp/commit/0fc7e1716f12c0fcaafd621d3413655da54667ee",
+    "archive": "third_party/llama.cpp-server-0fc7e1716f.tar.gz",
+    "sha256": "dba0d5fa4877ce34da766b00d04a9c8ce44982e9f5ee385218cae8883910b0a8"
+  },
+  {
+    "role": "quantization",
+    "commit": "dd099a6bf30c50627f6ae18915fbb687539a704d",
+    "url": "https://github.com/ggml-org/llama.cpp/commit/dd099a6bf30c50627f6ae18915fbb687539a704d",
+    "archive": "third_party/llama.cpp-quantization-dd099a6bf3.tar.gz",
+    "sha256": "1cd6e73603ffd905aae1d59849ae63de9ac2ca35750e27640c48252b3cd8f334"
+  }
+]

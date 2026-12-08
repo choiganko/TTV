@@ -27,3 +27,7 @@ local.properties
 *.gguf
 *.safetensors
 *.bin
+.local/
+benchmark-output/
+models/weights/
+models/.downloads/

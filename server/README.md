@@ -1,16 +1,32 @@
-# Orange Pi 추천 서버 실행
+# Orange Pi 서버 빌드와 실행
 
-기존에 구축한 llama.cpp와 모델 파일이 있는 Orange Pi 환경의 실행 방법입니다. 최초 OS 설치와 llama.cpp 빌드는 이 안내의 자동화 범위에 포함하지 않습니다.
+최종 시연은 Orange Pi 5 Plus의 CPU 추론으로 수행했습니다. 검증 서버 커밋 `0fc7e1716f12c0fcaafd621d3413655da54667ee`의 전체 llama.cpp 소스를 포함했습니다.
 
-## 준비
+## 새 환경 준비
 
-- `~/llama.cpp/build/bin/llama-server`
-- `~/ttv/ttv-hospital-sonnet-1b-Q8_0.gguf`
-- 앱에서 Orange Pi에 도달 가능한 LAN 또는 허용된 VPN 경로
+Debian/Ubuntu 계열 예시입니다. OS에 맞게 패키지 이름을 확인하세요.
 
-## 실행
+```sh
+sudo apt update
+sudo apt install -y build-essential cmake pkg-config libcurl4-openssl-dev python3
+git clone https://github.com/choiganko/TTV.git
+cd TTV
+python3 scripts/download_models.py --model Q8_0 --output ~/ttv
+bash server/build_and_run.sh build
+bash server/build_and_run.sh serve
+```
 
-Orange Pi의 SSH 터미널에서 다음 명령을 실행합니다.
+`build_and_run.sh`는 이번 정리 과정에서 추가한 도구로 포함 소스를 `.local/`에 풀어 빌드합니다. 이 도구로 Orange Pi 전체 설치를 재실행한 결과는 아직 없습니다.
+
+기본값: 모델 `~/ttv/ttv-hospital-sonnet-1b-Q8_0.gguf`, host `0.0.0.0`, port `8080`, threads `4`, ctx-size `2048`, parallel `1`, GPU layers `0`. `MODEL`, `HOST`, `PORT`, `THREADS` 환경변수로 변경할 수 있습니다.
+
+```sh
+curl http://127.0.0.1:8080/health
+```
+
+`{"status":"ok"}`를 확인한 뒤 앱에 `http://<ORANGE_PI_IP>:8080`을 저장합니다. 터미널을 닫으면 서버가 종료될 수 있습니다. 자동 기동 서비스는 구성하지 않았으며 다른 네트워크에서는 허용된 VPN 경로가 필요합니다.
+
+## 기존 설치 환경의 수동 실행
 
 ```sh
 ~/llama.cpp/build/bin/llama-server \
@@ -19,15 +35,14 @@ Orange Pi의 SSH 터미널에서 다음 명령을 실행합니다.
   --ctx-size 2048 --threads 4 --parallel 1 -ngl 0
 ```
 
-`model loaded`, `listening` 메시지를 확인한 뒤 앱을 실행할 장치에서 `http://<ORANGE_PI_IP>:8080/health`에 접속합니다. `{"status":"ok"}`이면 준비 완료입니다. 앱 설정에는 `/health`를 제외한 기본 주소를 저장합니다.
+## 재양자화와 측정
 
-이 실행 방식은 터미널을 닫으면 종료될 수 있습니다. 자동 기동 서비스는 이 저장소에서 구성하지 않았습니다. 다른 네트워크에서는 LAN 사설 IP에 직접 접근할 수 없으므로 VPN 주소와 접근 권한을 확인합니다. API 인증과 접근 제한은 실제 운영 환경에 맞게 설정해야 합니다.
+제공된 F16과 평가 설정에 기록된 `dd099a6` 소스로 재양자화할 수 있습니다. 다음 도구는 새 보조 도구이며 과거 프로젝트의 원본 스크립트는 아닙니다. 생성 바이트가 제공 모델과 같다고 보장하지 않습니다.
 
-## 요청 계약
+```sh
+python3 scripts/download_models.py --model F16 --output ~/ttv
+bash scripts/quantize_existing_f16.sh ~/ttv/ttv-hospital-sonnet-1b-F16-002.gguf ~/ttv/requantized-Q8_0.gguf Q8_0
+python3 scripts/benchmark.py --server http://<ORANGE_PI_IP>:8080 --rounds 3
+```
 
-- 상태 확인: `GET /health`
-- 후보 생성: `POST /v1/chat/completions`
-- 옵션: `temperature=0`, `top_k=1`, `max_tokens=160`, `stream=false`
-- `choices[0].message.content`를 JSON으로 해석하여 `추천답변` 배열을 사용합니다.
-
-검증 서버 빌드: `b12736-0fc7e1716`. 1개 슬롯에서 순차 요청을 측정했습니다.
+원본 PowerShell과 응답은 `benchmarks/orangepi-20261125/`에 보존했습니다. 원본에는 당시 PC 경로가 있으므로 새 실행에는 `scripts/benchmark.py`를 사용하세요.

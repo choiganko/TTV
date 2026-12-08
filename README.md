@@ -1,5 +1,7 @@
 # TTV
 
+**Built with Llama**
+
 청각장애인을 위한 병원 대화 지원 Android 앱입니다. 병원 안내를 자막으로 확인하고, 핵심정보를 살펴본 뒤, 사용자가 선택하고 수정한 답변을 음성으로 전달합니다.
 
 ## 주요 기능
@@ -39,7 +41,33 @@
 
 시연 모델은 `ttv-hospital-sonnet-1b-Q8_0.gguf`이며 파일 크기는 약 1.32GB입니다. F16 약 2.48GB보다 작아 Orange Pi 배치에 사용했습니다. 모델은 짧고 공손한 한국어 답변 후보 3개를 담은 JSON 출력을 요청받습니다.
 
-대용량 모델 가중치는 이 Git 저장소에 포함하지 않습니다. 모델 다운로드 링크와 재배포 조건은 확인 후 [모델 안내](models/README.md)에 추가해야 합니다. 현재 저장소만 복제하면 모델 파일까지 자동으로 확보되는 상태는 아닙니다.
+Q8_0, Q4_K_M, Q5_K_M, F16 모델과 이전 LoRA 어댑터를 같은 저장소의 [전체 모델 Release](https://github.com/choiganko/TTV/releases/tag/ttv-complete-20261208)에 제공합니다. [모델 안내](models/README.md)와 [SHA-256 목록](models/manifest.json)을 참고하세요. F16은 분할 패키지를 다운로드 도구가 다시 합칩니다.
+
+```sh
+python3 scripts/download_models.py --model Q8_0 --output ~/ttv
+# 모델 4종과 이전 LoRA 어댑터를 모두 다운로드
+python3 scripts/download_models.py --all --output ~/ttv
+```
+
+가중치는 Llama 3.2 Community License를 따르며 각 패키지에 라이선스, 고지문, 사용 정책을 동봉했습니다. 배포 모델 표시명은 **Llama-TTV-Hospital-Sonnet-1B**입니다. 과거 제공 파일명은 앱 호환을 위해 유지합니다.
+
+## 전체 자료 위치
+
+| 자료 | 위치 |
+| --- | --- |
+| Android 앱 소스·리소스·테스트 | [app](app/) |
+| Orange Pi 실측 원본 스크립트·요청·결과 | [benchmarks/orangepi-20261125](benchmarks/orangepi-20261125/) |
+| 양자화 평가 입력·출력·비교표 | [benchmarks/quantization](benchmarks/quantization/) |
+| PC 사전 시험 원본 | [benchmarks/pc](benchmarks/pc/) |
+| 휴대 가능한 재측정 도구 | [scripts/benchmark.py](scripts/benchmark.py) |
+| 모델 다운로드·F16 복원 도구 | [scripts/download_models.py](scripts/download_models.py) |
+| 서버 빌드·실행 도구 | [server/build_and_run.sh](server/build_and_run.sh) |
+| 제공된 F16을 이용한 재양자화 도구 | [scripts/quantize_existing_f16.sh](scripts/quantize_existing_f16.sh) |
+| 실제 서버·양자화 평가 버전의 llama.cpp 전체 소스 | [third_party](third_party/) |
+| GGUF 4종·이전 LoRA 전체 파일 | [GitHub Release](https://github.com/choiganko/TTV/releases/tag/ttv-complete-20261208) |
+| 자료 출처와 원본 확보 범위 | [PROVENANCE.md](PROVENANCE.md) |
+
+서버 빌드·다운로드·재양자화·휴대용 측정 도구는 저장소 정리 과정에서 추가했습니다. 과거 실험의 원본 실행 스크립트와 구분합니다. 원본 학습 노트북, 학습 데이터 전체, 과거 프로젝트 전용 양자화 스크립트는 전달 자료에서 확인되지 않았습니다. 이전 LoRA가 최종 Sonnet GGUF의 직접 원본인지는 확인되지 않았습니다.
 
 ## 검증 결과
 
@@ -78,4 +106,4 @@ Orange Pi 결과는 2026년 11월 25일, 모델이 로드된 상태에서 LAN HT
 
 8분반 9팀 TTV: 최건희, 정진혁, 김승철, 김용식
 
-코드와 모델의 배포 라이선스는 팀 및 원본 모델의 조건을 확인한 후 명시할 예정입니다.
+프로젝트 자체 코드의 별도 오픈소스 라이선스는 팀에서 확정할 예정입니다. 외부 소스는 각 원본 라이선스, 모델은 [Llama 3.2 라이선스](models/LLAMA-3.2-LICENSE.txt)와 [사용 정책](models/LLAMA-3.2-USE-POLICY.md)을 따릅니다.

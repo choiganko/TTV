@@ -1,0 +1,6 @@
+*.sh text eol=lf
+gradlew text eol=lf
+*.tar.gz binary
+*.zip binary
+*.hwp binary
+*.pdf binary

@@ -1,0 +1,16 @@
+{
+  "endpoint": "http://192.168.219.101:8080",
+  "model": "/home/orangepi/ttv/ttv-hospital-sonnet-1b-Q8_0.gguf",
+  "cases": 5,
+  "rounds": 3,
+  "requests": 15,
+  "mean_seconds": 3.689088713333334,
+  "min_seconds": 3.1637247,
+  "max_seconds": 4.1506727,
+  "first_request_seconds": 3.2083136,
+  "first_round_mean_seconds": 3.67995638,
+  "valid_json_count": 15,
+  "three_candidates_count": 15,
+  "clock": "Windows Stopwatch, HTTP request to full response body, over LAN",
+  "generation": "temperature=0, top_k=1, max_tokens=160, stream=false"
+}
