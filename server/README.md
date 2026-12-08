@@ -35,14 +35,10 @@ curl http://127.0.0.1:8080/health
   --ctx-size 2048 --threads 4 --parallel 1 -ngl 0
 ```
 
-## 재양자화와 측정
-
-제공된 F16과 평가 설정에 기록된 `dd099a6` 소스로 재양자화할 수 있습니다. 다음 도구는 새 보조 도구이며 과거 프로젝트의 원본 스크립트는 아닙니다. 생성 바이트가 제공 모델과 같다고 보장하지 않습니다.
+## 응답 측정
 
 ```sh
-python3 scripts/download_models.py --model F16 --output ~/ttv
-bash scripts/quantize_existing_f16.sh ~/ttv/ttv-hospital-sonnet-1b-F16-002.gguf ~/ttv/requantized-Q8_0.gguf Q8_0
 python3 scripts/benchmark.py --server http://<ORANGE_PI_IP>:8080 --rounds 3
 ```
 
-원본 PowerShell과 응답은 `benchmarks/orangepi-20261125/`에 보존했습니다. 원본에는 당시 PC 경로가 있으므로 새 실행에는 `scripts/benchmark.py`를 사용하세요.
+원본 PowerShell과 응답은 `benchmarks/orangepi-20261125/`에 보존했습니다. 원본의 실행 경로와 서버 주소는 당시 환경의 값이며, 새 환경에서는 경로를 조정하거나 위 측정 도구를 사용하세요.

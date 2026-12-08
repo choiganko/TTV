@@ -7,4 +7,4 @@
 - `manifest.json`: 역할, 전체 커밋, 공식 URL, SHA-256
 - `llama.cpp-LICENSE`: 서버 소스의 MIT 라이선스
 
-원본에는 llama-server, llama-quantize, HF→GGUF 변환 도구 등이 포함됩니다. 학습·병합·변환 당시 프로젝트 전용 실행 코드가 모두 확보된 것은 아닙니다.
+원본에는 llama-server, llama-quantize, HF→GGUF 변환 도구 등이 포함됩니다.

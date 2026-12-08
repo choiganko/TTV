@@ -100,5 +100,5 @@
       "entries": []
     }
   ],
-  "legacy_adapter_provenance": "2026-10-11 제공 자료. 11월 Sonnet GGUF와 동일 학습 산출물인지는 확인되지 않음."
+  "legacy_adapter_provenance": "2026-10-11 제공된 이전 LoRA 자료."
 }

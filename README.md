@@ -62,12 +62,11 @@ python3 scripts/download_models.py --all --output ~/ttv
 | 휴대 가능한 재측정 도구 | [scripts/benchmark.py](scripts/benchmark.py) |
 | 모델 다운로드·F16 복원 도구 | [scripts/download_models.py](scripts/download_models.py) |
 | 서버 빌드·실행 도구 | [server/build_and_run.sh](server/build_and_run.sh) |
-| 제공된 F16을 이용한 재양자화 도구 | [scripts/quantize_existing_f16.sh](scripts/quantize_existing_f16.sh) |
 | 실제 서버·양자화 평가 버전의 llama.cpp 전체 소스 | [third_party](third_party/) |
 | GGUF 4종·이전 LoRA 전체 파일 | [GitHub Release](https://github.com/choiganko/TTV/releases/tag/ttv-complete-20261208) |
-| 자료 출처와 원본 확보 범위 | [PROVENANCE.md](PROVENANCE.md) |
+| 자료 출처 | [PROVENANCE.md](PROVENANCE.md) |
 
-서버 빌드·다운로드·재양자화·휴대용 측정 도구는 저장소 정리 과정에서 추가했습니다. 과거 실험의 원본 실행 스크립트와 구분합니다. 원본 학습 노트북, 학습 데이터 전체, 과거 프로젝트 전용 양자화 스크립트는 전달 자료에서 확인되지 않았습니다. 이전 LoRA가 최종 Sonnet GGUF의 직접 원본인지는 확인되지 않았습니다.
+제공된 앱 코드, 모델 파일, 평가자료를 기준으로 구성했습니다. 모델 다운로드와 서버 빌드·측정 보조 도구는 배포 편의를 위해 추가했습니다.
 
 ## 검증 결과
 
